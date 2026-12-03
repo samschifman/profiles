@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.description }}">
+<link rel="canonical" href="{{ page.url }}">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="{{ page.title }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:url" content="{{ page.url }}">
+<meta property="og:image" content="{{ page.image }}">
+<meta name="theme-color" content="{{ page.theme }}">
+<link rel="icon" href="{{ favicon }}">
+{% if page.noindex %}
+<meta name="robots" content="noindex">
+{% endif %}
+<style>{{ css }}{% if preview %}.is-todo{outline:2px dashed #c2410c;outline-offset:2px}{% endif %}</style>
+</head>
+<body>
+{{ icons }}
+{% block body %}{% endblock %}
+{% block scripts %}{% endblock %}
+{% if site.cloudflare_analytics_token %}
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ site.cloudflare_analytics_token }}"}'></script>
+{% endif %}
+</body>
+</html>

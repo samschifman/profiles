@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "_item.html" import item %}
+{% block body %}
+<main class="p">
+  <header class="m-head">
+    <a class="m-back" href="{{ p.href }}"><svg class="i"><use href="#i-back"/></svg>{{ person.name }}</a>
+    <h1>{{ p.more.heading }}</h1>
+  </header>
+  {% for sec in p.more.sections %}
+  <section class="m-sec">
+    <h2>{{ sec.title }}</h2>
+    {% for it in sec.entries %}
+    {{ item(it) }}
+    {% endfor %}
+  </section>
+  {% endfor %}
+</main>
+{% endblock %}

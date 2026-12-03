@@ -1,0 +1,21 @@
+{% macro item(it) %}
+<a class="p-item{% if it.todo %} is-todo{% endif %}" href="{{ it.href }}">
+  <div class="thumb k-{{ it.kind }}">
+    {% if it.image %}
+    <img src="{{ it.image }}" alt="" loading="lazy" decoding="async">
+    {% elif it.kind == 'video' %}
+    <span class="playbtn"><svg class="i fill"><use href="#i-play"/></svg></span>
+    {% elif it.kind == 'project' %}
+    <svg class="i"><use href="#i-code"/></svg>
+    {% else %}
+    <svg class="i"><use href="#i-doc"/></svg>
+    {% endif %}
+  </div>
+  <div>
+    <h3>{{ it.title }}</h3>
+    {% if it.note %}
+    <p>{{ it.note }}</p>
+    {% endif %}
+  </div>
+</a>
+{% endmacro %}

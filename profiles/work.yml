@@ -1,0 +1,41 @@
+# The work profile. The path is generic on purpose: when the job changes,
+# swap the banner, title, and contact details here and the address stays the same.
+
+path: work                  # https://samschifman.com/work/
+draft: false
+
+title: Innovation Architect
+about: "After 30+ years of delivering software, I now focus on putting AI to work in healthcare, where solutions that drive better outcomes are sorely needed."
+
+banner:
+  kind: logo                # logo: a logo centered on a plain field
+  image: redhat-logo-on-dark.svg
+  alt: Red Hat
+  background: "#151515"
+  url: https://www.redhat.com/     # where a tap on the logo goes; delete to make it plain
+
+contact:
+  organization: Red Hat
+  job_title: Innovation Architect for AI & Healthcare
+  email: sschifma@redhat.com
+  phone: 15088136611
+  website: https://www.redhat.com/
+
+booking_url: https://calendly.com/samschifman
+
+socials: [linkedin, youtube]
+
+featured:
+  title: Worth Your Time
+  items:
+    - red-hat-on-fhir
+    - carewright
+    - agentic-fhir
+
+more:
+  label: All Talks, Posts, and Papers
+  sections:
+    - projects
+    - talks
+    - writing
+    - papers

@@ -5,14 +5,11 @@ on:
     branches: [main]
   workflow_dispatch:
 
-# GITHUB_TOKEN needs pages:write to deploy and id-token:write so
-# deploy-pages can prove the artifact came from this workflow.
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# One deployment at a time; let an in-progress one finish.
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -22,14 +19,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      # --strict fails the build while any placeholder (TODO) or data problem remains,
+      # so a half-filled profile is never published. The live site stays as it was.
+      - run: python build.py --strict
       - uses: actions/configure-pages@v6
-
-      # Step 1: publish the static placeholder in public/.
-      # Step 2 will add a build step here and upload dist/ instead.
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: public
+          path: dist
 
   deploy:
     needs: build

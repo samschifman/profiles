@@ -1,0 +1,202 @@
+# Shared content, defined once. Profiles pull from here by key,
+# either one item at a time or a whole section.
+#
+# Any value containing TODO is a placeholder. The build lists every
+# placeholder it finds, and the deploy refuses to publish while one remains.
+
+links:
+  linkedin:
+    label: LinkedIn
+    icon: linkedin          # linkedin | youtube | link
+    url: https://www.linkedin.com/in/samschifman/
+  youtube:
+    label: YouTube
+    icon: youtube
+    url: https://www.youtube.com/channel/UCUS7Ybce6pYrD92Qw0k0E6g
+
+items:
+  agentic-fhir:
+    title: "Agentic FHIR: Can We Use AI to Write FHIR Reliably?"
+    note: Talk at HIMSS25, on YouTube
+    kind: video             # video | post | paper | project
+    url: https://www.youtube.com/watch?v=cP1T6oPiBsU
+    image: video-agentic-fhir.webp   # optional thumbnail in static/img, about 320 px wide
+
+  rookery-demo:
+    title: "Agentic Healthcare in Action: Introducing Rookery"
+    note: Demo on YouTube, 2026
+    kind: video
+    url: https://www.youtube.com/watch?v=9ax6eG1oloo
+    image: video-rookery-demo.webp
+
+  ai-transparency:
+    title: AI Transparency for Data and Process
+    note: Talk at HIMSS26, on YouTube
+    kind: video
+    url: https://www.youtube.com/watch?v=-H9kss0LNkY
+    image: video-ai-transparency.webp
+
+  why-agentic-is-the-future:
+    title: "What’s on My Mind: Why Agentic Is the Future"
+    note: Video on YouTube, 2025
+    kind: video
+    url: https://www.youtube.com/watch?v=F1hP3DwNAUI
+    image: video-why-agentic-is-the-future.webp
+
+  rag-on-fhir-kg-video:
+    title: RAG on FHIR with Knowledge Graph, Part 1
+    note: Video on YouTube, 2024
+    kind: video
+    url: https://www.youtube.com/watch?v=QgQ2zlW9Khs
+    image: video-rag-on-fhir-kg-video.webp
+
+  internet-of-health-intro:
+    title: Introduction to the Internet of Health
+    note: Video on YouTube, 2023
+    kind: video
+    url: https://www.youtube.com/watch?v=SqBuUUncnR0
+    image: video-internet-of-health-intro.webp
+
+  agentic-ehr:
+    title: An EHR That Works for Clinicians
+    note: Post on Medium, 2025
+    kind: post
+    url: https://medium.com/@samschifman/an-ehr-that-works-for-clinicians-how-fully-agentic-ehr-systems-will-revolutionize-the-practice-of-6ff799793218
+    image: post-agentic-ehr.webp
+
+  purpose-built-apps:
+    title: Purpose-Built Applications Are Dead
+    note: Post on Medium, 2024
+    kind: post
+    url: https://medium.com/@samschifman/purpose-built-applications-are-dead-the-day-of-fully-agentic-systems-is-coming-4c404fe13a09
+    image: post-purpose-built-apps.webp
+
+  ai-healthcare-automation:
+    title: Leveraging AI to Bring Effective Automation to Healthcare
+    note: Post on Medium, 2024
+    kind: post
+    url: https://medium.com/@samschifman/leveraging-ai-to-bring-effective-automation-to-healthcare-745608770a60
+    image: post-ai-healthcare-automation.webp
+
+  rag-on-fhir-knowledge-graphs:
+    title: RAG on FHIR with Knowledge Graphs
+    note: Post on Medium, 2024
+    kind: post
+    url: https://medium.com/@samschifman/rag-on-fhir-with-knowledge-graphs-04d8e13ee96e
+    image: post-rag-on-fhir-knowledge-graphs.webp
+
+  rag-on-fhir:
+    title: RAG on FHIR
+    note: Post on Medium, 2023
+    kind: post
+    url: https://medium.com/@samschifman/rag-on-fhir-29a9771f49b6
+    image: post-rag-on-fhir.webp
+
+  generative-ai-education:
+    title: "Generative AI, Education, and Healthcare"
+    note: Post on Medium, 2023
+    kind: post
+    url: https://medium.com/@samschifman/generative-ai-education-and-healthcare-4410ae4566df
+    image: post-generative-ai-education.webp
+
+  augment-my-doctor:
+    title: "Augment My Doctor, Don’t Replace Them"
+    note: Post on Medium, 2023
+    kind: post
+    url: https://medium.com/@samschifman/augment-my-doctor-dont-replace-them-b9efe369e1ba
+    image: post-augment-my-doctor.webp
+
+  internet-of-health:
+    title: The What and Why of the Internet of Health
+    note: White paper, Diameter Health, 2022
+    kind: paper
+    file: papers/internet-of-health.pdf     # a file in static/, hosted on this site
+
+  value-add-intermediaries:
+    title: Value Add Intermediaries in FHIR
+    note: Insight brief, Availity, 2023
+    kind: paper
+    file: papers/value-add-intermediaries-in-fhir.pdf
+
+  harnessing-data:
+    title: "Harnessing Data for a Healthier Future"
+    note: White paper with Paulo Pinho, Availity, 2023
+    kind: paper
+    file: papers/harnessing-data-for-a-healthier-future.pdf
+
+  fhir-enabled-ai:
+    title: "FHIR-Enabled AI: A Proposal for Standards for Output from AI"
+    note: Proposal, Diameter Health, 2021
+    kind: paper
+    file: papers/fhir-enabled-ai.pdf
+
+  health-care-4-0:
+    title: Driving and Fueling Health Care 4.0
+    note: Article, Diameter Health, 2021
+    kind: paper
+    file: papers/health-care-4-0.pdf
+
+  cdss-data-quality-poster:
+    title: "The More You Know: How Data Quality Affects Clinical Decision Support Systems"
+    note: Research poster with Worcester Polytechnic Institute, 2022
+    kind: paper
+    file: papers/data-quality-and-clinical-decision-support-poster.pdf
+
+  red-hat-on-fhir:
+    title: "Red Hat on FHIR: Why an Informatics Nerd Joined Red Hat"
+    note: Post on redhat.com, 2026
+    kind: post
+    url: https://www.redhat.com/en/blog/red-hat-fhir-why-informatics-nerd-joined-red-ha
+    image: post-red-hat-on-fhir.webp
+    # Backup copy of the post: backups/red-hat-on-fhir.pdf (in Git, not published on the site).
+    # If Red Hat takes the post down, move that file to static/papers/ and replace
+    # the url line above with:   file: papers/red-hat-on-fhir.pdf
+
+  carewright:
+    title: Carewright
+    note: Project on samschifman.github.io
+    kind: project
+    url: https://samschifman.github.io/carewright/
+    image: project-carewright.webp
+
+  healthcare-automation:
+    title: The Future of Healthcare Automation
+    note: Vantiq webinar, on YouTube, 2025
+    kind: video
+    url: https://youtu.be/HfZExkJ-TAU
+    image: video-healthcare-automation.webp
+
+sections:
+  talks:
+    title: Talks and Videos
+    items:                  # newest first
+      - rookery-demo
+      - ai-transparency
+      - healthcare-automation
+      - why-agentic-is-the-future
+      - agentic-fhir
+      - rag-on-fhir-kg-video
+      - internet-of-health-intro
+  writing:
+    title: Posts
+    items:                  # newest first
+      - red-hat-on-fhir
+      - agentic-ehr
+      - purpose-built-apps
+      - ai-healthcare-automation
+      - rag-on-fhir-knowledge-graphs
+      - rag-on-fhir
+      - generative-ai-education
+      - augment-my-doctor
+  papers:
+    title: White Papers and Research
+    items:
+      - internet-of-health
+      - value-add-intermediaries
+      - harnessing-data
+      - fhir-enabled-ai
+      - health-care-4-0
+      - cdss-data-quality-poster
+  projects:
+    title: Projects
+    items: [carewright]

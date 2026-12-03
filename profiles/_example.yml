@@ -1,0 +1,47 @@
+# A template for a new profile. Files that start with "_" are skipped.
+# Copy this file, rename it without the underscore, and edit.
+
+path: example               # the address becomes https://samschifman.com/example/
+draft: true                 # built for local preview with --drafts, never published
+
+title: Your Title Here
+about: A sentence or two.
+
+banner:
+  kind: logo                # logo or art
+  image: redhat-logo-on-dark.svg
+  alt: Company name
+  background: "#151515"
+  url: https://example.com/        # optional: where a tap on the logo goes
+
+contact:
+  organization: Company name
+  job_title: Your Title Here
+  email: you@example.com
+  phone: "+1 555 010 0100"
+  website: https://example.com/
+
+booking_url: https://example.com/book
+
+socials: [linkedin]
+
+featured:
+  title: Worth Your Time
+  items:
+    - agentic-fhir          # pulled from content/library.yml
+    - title: Something Only This Profile Shows
+      note: Where it lives
+      kind: post
+      url: https://example.com/post
+
+more:
+  label: More
+  sections:
+    - talks                 # a whole shared section
+    - title: Only on This Profile
+      items:
+        - carewright
+        - title: Another One-Off Item
+          note: Where it lives
+          kind: paper
+          url: https://example.com/paper

@@ -1,0 +1,51 @@
+# The general profile. It lives at the site root.
+
+path: ""                    # "" is https://samschifman.com/
+draft: false                # true keeps this profile out of the published site
+
+title: Innovating Architect for Healthcare
+about: "After 30+ years of delivering software, I now focus on putting AI to work in healthcare, where solutions that drive better outcomes are sorely needed."
+
+banner:
+  kind: art                 # art: an image on the dark blue field
+  image: ioh-banner         # static/img/ioh-banner-360.webp and ioh-banner-540.webp
+  alt: Internet of Health
+
+# Shown on the page and written into the contact file.
+contact:
+  organization: Health Forge Consulting
+  job_title: Innovation Architect
+  email: samschifman@gmail.com
+  phone: 15088136611               # delete this line to hide Text and Call
+  website: https://healthforgeconsulting.com/
+
+booking_url: https://calendly.com/samschifman           # delete this line to hide Book a Meeting
+
+socials: [linkedin, youtube]    # keys from content/library.yml
+
+jobs:
+  - name: Health Forge Consulting
+    note: My consulting practice
+    logo: healthforge-logo.webp
+    tile: "#ffffff"
+    url: https://healthforgeconsulting.com/
+  - name: Red Hat
+    note: Innovation Architect
+    logo: redhat-hat.svg
+    tile: "#151515"
+    profile: work           # links to another profile on this site
+
+featured:
+  title: Worth Your Time
+  items:                    # up to three; a library key, or an item written out here
+    - agentic-fhir
+    - purpose-built-apps
+    - internet-of-health
+
+more:
+  label: All Talks, Posts, and Papers
+  sections:                 # a library section key, or a section written out here
+    - projects
+    - talks
+    - writing
+    - papers

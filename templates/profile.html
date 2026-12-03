@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% from "_item.html" import item %}
+{% block body %}
+<main class="p">
+  <header class="p-top">
+    {% if p.banner.kind == 'art' %}
+    <div class="p-banner p-banner-art"><img src="{{ p.banner.src }}" srcset="{{ p.banner.srcset }}" width="180" height="140" alt="{{ p.banner.alt }}" fetchpriority="high"></div>
+    {% else %}
+    <div class="p-banner p-banner-logo" style="--banner-bg:{{ p.banner.background }}">{% if p.banner.link %}<a{% if p.banner.link.todo %} class="is-todo"{% endif %} href="{{ p.banner.link.href }}"><img src="{{ p.banner.src }}"{% if p.banner.width %} width="{{ p.banner.width }}" height="{{ p.banner.height }}"{% endif %} alt="{{ p.banner.alt }}"></a>{% else %}<img src="{{ p.banner.src }}"{% if p.banner.width %} width="{{ p.banner.width }}" height="{{ p.banner.height }}"{% endif %} alt="{{ p.banner.alt }}">{% endif %}</div>
+    {% endif %}
+    <button class="p-share" id="share-open" type="button" aria-label="Share This Card" hidden><svg class="i"><use href="#i-share"/></svg></button>
+    <div class="p-head">
+      <img class="p-photo" src="{{ person.photo_src }}" srcset="{{ person.photo_srcset }}" width="96" height="96" alt="{{ person.name }}" fetchpriority="high">
+      <h1>{{ person.name }}</h1>
+      <p class="p-title">{{ p.title }}</p>
+    </div>
+    <div class="p-cta">
+      <div class="p-addwrap"><a class="p-add" href="{{ p.vcf_href }}"><svg class="i"><use href="#i-add"/></svg>Add Contact</a></div>
+      {% if p.booking %}
+      <a class="p-book{% if p.booking.todo %} is-todo{% endif %}" href="{{ p.booking.href }}"><svg class="i"><use href="#i-cal"/></svg>Book a Meeting</a>
+      {% endif %}
+      {% if p.socials %}
+      <div class="p-social">
+        {% for s in p.socials %}
+        <a{% if s.todo %} class="is-todo"{% endif %} href="{{ s.href }}"><svg class="i{% if s.icon != 'link' %} fill{% endif %} ic-{{ s.icon }}"><use href="#i-{{ s.icon }}"/></svg>{{ s.label }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+      {% if p.email or p.phone %}
+      <div class="p-quiet">
+        {% if p.email %}
+        <a{% if p.email.todo %} class="is-todo"{% endif %} href="{{ p.email.href }}"><svg class="i"><use href="#i-mail"/></svg>Email</a>
+        {% endif %}
+        {% if p.phone %}
+        <a{% if p.phone.todo %} class="is-todo"{% endif %} href="{{ p.phone.sms }}"><svg class="i"><use href="#i-msg"/></svg>Text</a>
+        <a{% if p.phone.todo %} class="is-todo"{% endif %} href="{{ p.phone.tel }}"><svg class="i"><use href="#i-phone"/></svg>Call</a>
+        {% endif %}
+      </div>
+      {% endif %}
+    </div>
+    {% if p.jobs %}
+    <section class="p-sec">
+      <h2>Where I Work</h2>
+      <div class="p-jobs">
+        {% for j in p.jobs %}
+        <a class="p-job{% if j.todo %} is-todo{% endif %}" href="{{ j.href }}">
+          <span class="p-logo" style="--tile:{{ j.tile }}">{% if j.logo %}<img src="{{ j.logo }}" alt="">{% endif %}</span>
+          <span><strong>{{ j.name }}</strong>{% if j.note %}<span class="sub">{{ j.note }}</span>{% endif %}</span>
+          <svg class="i"><use href="#i-chev"/></svg>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </header>
+  {% if p.featured.entries or p.more or p.about %}
+  <section class="p-more">
+    {% if p.featured.entries %}
+    <h2>{{ p.featured.title }}</h2>
+    {% for it in p.featured.entries %}
+    {{ item(it) }}
+    {% endfor %}
+    {% endif %}
+    {% if p.more %}
+    <a class="p-all" href="{{ p.more.href }}">{{ p.more.label }} <svg class="i"><use href="#i-chev"/></svg></a>
+    {% endif %}
+    {% if p.about %}
+    <p class="p-about{% if p.about_todo %} is-todo{% endif %}">{{ p.about }}</p>
+    {% endif %}
+  </section>
+  {% endif %}
+</main>
+
+<dialog class="s" id="share" data-url="{{ p.url }}" aria-labelledby="share-title">
+  <button class="s-close" id="share-close" type="button" aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button>
+  <div class="s-handle"></div>
+  <h2 id="share-title">Share This Card</h2>
+  <div class="s-qr" role="img" aria-label="QR code for {{ p.url }}">{{ p.qr_svg }}</div>
+  <p class="s-cap">Point a phone camera at the code to open {{ person.given_name }}'s card.</p>
+  <div class="s-actions">
+    <button class="s-primary" id="share-link" type="button"><svg class="i"><use href="#i-share"/></svg>Share Link</button>
+    <button class="s-secondary" id="copy-link" type="button"><svg class="i"><use href="#i-copy"/></svg><span>Copy Link</span></button>
+  </div>
+  <p class="s-url">{{ p.url_display }}</p>
+</dialog>
+{% endblock %}
+{% block scripts %}
+<script>{{ js }}</script>
+{% endblock %}

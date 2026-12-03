@@ -1,0 +1,16 @@
+# Settings shared by every profile.
+
+base_url: https://samschifman.com
+
+person:
+  name: Sam Schifman
+  given_name: Sam
+  family_name: Schifman
+  # Base name of the headshot files in static/img:
+  #   <photo>-192.webp, <photo>-288.webp   shown on the page
+  #   <photo>-640.jpg                      used for link previews
+  #   <photo>-vcard.jpg                    embedded in the contact file
+  photo: headshot
+
+# Optional. Paste the token from Cloudflare Web Analytics to turn it on.
+cloudflare_analytics_token: ""
